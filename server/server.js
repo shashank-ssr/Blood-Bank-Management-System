@@ -19,7 +19,23 @@ const app = express();
 
 // Middleware
 app.use(express.json({ limit: "10mb" })); // Allow large request bodies
-app.use(cors({ origin: ["http://localhost:3000", "http://localhost:3001"], credentials: true }));
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  process.env.MAIN_FRONTEND_URL,
+  process.env.ADMIN_FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true
+}));
 app.use(helmet());
 app.use("/api/hospitals", require("./routes/hospitalRoutes"));
 
