@@ -1,18 +1,28 @@
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const adminRoutes = require("./routes/adminRoutes");
 require("dotenv").config();
 
+const adminRoutes = require("./routes/adminRoutes");
+const messageRoutes = require("./routes/messageRoutes");
+
 const app = express();
+
 const PORT = process.env.PORT || 5001;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/bloodbank";
-const messageRoutes = require("./routes/messageRoutes");
+
+const MAIN_API_URL =
+  process.env.MAIN_API_URL || "http://localhost:5000";
 
 // Middleware
 app.use(express.json());
 
-const allowedOrigins = ["http://localhost:3000", "http://localhost:3001"];
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  process.env.ADMIN_FRONTEND_URL,
+].filter(Boolean);
 
 app.use(
   cors({
@@ -23,16 +33,13 @@ app.use(
         callback(new Error("Not allowed by CORS"));
       }
     },
-    credentials: true, // Allow cookies if needed
+    credentials: true,
   })
 );
 
 // Connect to MongoDB
 mongoose
-  .connect(MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+  .connect(MONGO_URI)
   .then(() => console.log("✅ Connected to MongoDB"))
   .catch((err) => console.error("❌ MongoDB Connection Error:", err));
 
@@ -43,9 +50,10 @@ app.use("/api/messages", messageRoutes);
 // Fetch Donors from Main App Server
 app.get("/admin/donors", async (req, res) => {
   try {
-    const response = await fetch("http://localhost:5000/api/donors"); // Call main app API
+    const response = await fetch(`${MAIN_API_URL}/api/donors`);
     const donors = await response.json();
-    res.status(200).json(donors);
+
+    res.status(response.status).json(donors);
   } catch (error) {
     console.error("❌ Error fetching donors:", error);
     res.status(500).json({ message: "Internal Server Error" });
@@ -55,9 +63,10 @@ app.get("/admin/donors", async (req, res) => {
 // Fetch Hospitals from Main App Server
 app.get("/admin/hospitals", async (req, res) => {
   try {
-    const response = await fetch("http://localhost:5000/api/hospitals"); // Call main app API
+    const response = await fetch(`${MAIN_API_URL}/api/hospitals`);
     const hospitals = await response.json();
-    res.status(200).json(hospitals);
+
+    res.status(response.status).json(hospitals);
   } catch (error) {
     console.error("❌ Error fetching hospitals:", error);
     res.status(500).json({ message: "Internal Server Error" });
@@ -67,9 +76,10 @@ app.get("/admin/hospitals", async (req, res) => {
 // Fetch Contact Messages from Main App Server
 app.get("/admin/contact", async (req, res) => {
   try {
-    const response = await fetch("http://localhost:5000/api/contact"); // Call main app API
+    const response = await fetch(`${MAIN_API_URL}/api/contact`);
     const contactMessages = await response.json();
-    res.status(200).json(contactMessages);
+
+    res.status(response.status).json(contactMessages);
   } catch (error) {
     console.error("❌ Error fetching contact messages:", error);
     res.status(500).json({ message: "Internal Server Error" });
@@ -81,16 +91,19 @@ app.delete("/admin/hospitals/:id", async (req, res) => {
   try {
     const { id } = req.params;
 
-    const response = await fetch(`http://localhost:5000/api/hospitals/${id}`, {
-      method: "DELETE",
-    });
+    const response = await fetch(
+      `${MAIN_API_URL}/api/hospitals/${id}`,
+      { method: "DELETE" }
+    );
 
     const data = await response.json();
 
     if (response.ok) {
       res.status(200).json({ message: "Hospital deleted successfully" });
     } else {
-      res.status(response.status).json({ message: data.message || "Failed to delete hospital" });
+      res.status(response.status).json({
+        message: data.message || "Failed to delete hospital",
+      });
     }
   } catch (error) {
     console.error("❌ Error deleting hospital:", error);
@@ -103,16 +116,19 @@ app.delete("/admin/donors/:id", async (req, res) => {
   try {
     const { id } = req.params;
 
-    const response = await fetch(`http://localhost:5000/api/donors/${id}`, {
-      method: "DELETE",
-    });
+    const response = await fetch(
+      `${MAIN_API_URL}/api/donors/${id}`,
+      { method: "DELETE" }
+    );
 
     const data = await response.json();
 
     if (response.ok) {
       res.status(200).json({ message: "Donor deleted successfully" });
     } else {
-      res.status(response.status).json({ message: data.message || "Failed to delete donor" });
+      res.status(response.status).json({
+        message: data.message || "Failed to delete donor",
+      });
     }
   } catch (error) {
     console.error("❌ Error deleting donor:", error);
@@ -125,16 +141,21 @@ app.delete("/admin/contact/:id", async (req, res) => {
   try {
     const { id } = req.params;
 
-    const response = await fetch(`http://localhost:5000/api/contact/${id}`, {
-      method: "DELETE",
-    });
+    const response = await fetch(
+      `${MAIN_API_URL}/api/contact/${id}`,
+      { method: "DELETE" }
+    );
 
     const data = await response.json();
 
     if (response.ok) {
-      res.status(200).json({ message: "Contact message deleted successfully" });
+      res.status(200).json({
+        message: "Contact message deleted successfully",
+      });
     } else {
-      res.status(response.status).json({ message: data.message || "Failed to delete contact message" });
+      res.status(response.status).json({
+        message: data.message || "Failed to delete contact message",
+      });
     }
   } catch (error) {
     console.error("❌ Error deleting contact message:", error);
@@ -144,5 +165,5 @@ app.delete("/admin/contact/:id", async (req, res) => {
 
 // Start Server
 app.listen(PORT, () => {
-  console.log(`🚀 Admin Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Admin Server running on port ${PORT}`);
 });
