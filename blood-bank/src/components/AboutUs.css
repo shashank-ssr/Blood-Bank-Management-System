@@ -1,0 +1,97 @@
+/* Apply background color to the entire page using a unique class */
+.aboutUsPage {
+  background: #F7CFD8; /* Soft pink background */
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh; /* Ensure full-page coverage */
+  display: flex;
+  flex-direction: column; /* Stack elements */
+}
+
+/* General Styles */
+.aboutUsContainer {
+  width: 80%;
+  margin: 80px auto 20px;;
+  padding: 30px;
+  background: #FFEDFA; /* Keep the content section distinct */
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  margin-top: 80px; /* Push content below navbar */
+  flex-grow: 1; /* Expands to fill available space */
+}
+
+/* Header Styles */
+.aboutUsTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #bf567d;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Paragraph Styles */
+.aboutUsText {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  text-align: justify;
+  margin-bottom: 20px;
+}
+
+/* Subheading Styles */
+.aboutUsSubheading {
+  font-size: 1.8rem;
+  color: #bf567d;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* List Styles */
+.aboutUsList {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.aboutUsList li {
+  font-size: 1.1rem;
+  padding: 12px;
+  background: #ffe6e6;
+  margin-bottom: 10px;
+  border-left: 5px solid #bf567d;
+  border-radius: 5px;
+  color: #333; /* Improved readability */
+  transition: background 0.3s ease-in-out;
+}
+
+/* Hover effect for list items */
+.aboutUsList li:hover {
+  background: #ffd4d4; /* Slightly deeper pink on hover */
+}
+
+.aboutUsList li strong {
+  color: #bf567d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .aboutUsContainer {
+    width: 95%;
+    padding: 20px;
+    margin-top: 120px; /* Adjusted margin for smaller screens */
+  }
+
+  .aboutUsTitle {
+    font-size: 2rem;
+  }
+
+  .aboutUsSubheading {
+    font-size: 1.5rem;
+  }
+
+  .aboutUsText,
+  .aboutUsList li {
+    font-size: 1rem;
+  }
+}

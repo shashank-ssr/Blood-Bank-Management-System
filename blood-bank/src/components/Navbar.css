@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css?family=Varela+Round");
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+  padding: 0;
+  margin: 0;
+  letter-spacing: 1.1px;
+}
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+  font-family: "Varela Round", sans-serif;
+}
+
+/* Navbar Container */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50px;
+  background-color: #EE6983;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 0 20px;
+}
+
+/* Navbar Brand */
+.navbar-brand {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.4s;
+}
+
+.navbar-brand:hover {
+  color: #f8a1af;
+}
+
+/* Navbar Content */
+.navbar-content {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-left {
+  flex: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Navbar Buttons */
+.navbar-btn {
+  font-size: 16px;
+  text-decoration: none;
+  color: #fff;
+  margin: 0 12px;
+  position: relative;
+  transition: all 0.4s;
+}
+
+.navbar-btn:hover {
+  color: #f8a1af;
+}
+
+.navbar-btn::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transform: scaleX(0);
+  transition: transform 0.4s ease-in-out;
+}
+
+/* Login and Logout Buttons */
+.navbar-login-dropdown, .navbar-logout-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.4s;
+}
+
+.navbar-login-dropdown:hover, .navbar-logout-btn:hover {
+  color: #f8a1af;
+}
+
+/* Dropdown for Logged In User */
+.navbar-dropdown-container {
+  position: relative;
+}
+
+.navbar-dropdown-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background-color: #fff;
+  color: #EE6983;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 150px;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: #EE6983;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.navbar-dropdown-container:hover .dropdown-menu {
+  display: flex;
+}
+
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  margin: 4px 0;
+}
+
+/* Open State for Hamburger */
+.hamburger.open .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Navbar */
+@media screen and (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    position: absolute;
+    right: 20px; /* Move it to the right */
+    top: 10px; /* Align it properly */
+  }
+
+  .navbar-right {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background-color: #EE6983;
+    width: 100%;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    padding: 15px 0;
+  }
+
+  .navbar-right.open {
+    display: flex;
+  }
+
+  .navbar-btn, .navbar-login-btn {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+}

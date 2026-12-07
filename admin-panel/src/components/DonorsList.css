@@ -1,0 +1,78 @@
+.donors-list-container {
+  width: 90%;
+  margin: auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
+
+.donors-list-title {
+  text-align: center;
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.donors-list-table-container {
+  overflow-x: auto;
+}
+
+.donors-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.donors-list-table th,
+.donors-list-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.donors-list-table th {
+  background: #27548A; /* Blood red background */
+  color: #fff;
+  font-weight: bold;
+}
+
+.donors-list-table tr:hover {
+  background: #f1f1f1;
+}
+
+.donors-list-loading,
+.donors-list-error,
+.donors-list-no-data {
+  text-align: center;
+  font-size: 18px;
+  color: #d9534f;
+}
+
+.donors-list-btn-delete {
+  padding: 8px 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #dc3545;
+  color: white;
+}
+
+.donors-list-btn-delete:hover {
+  background: #c82333;
+}
+
+@media (max-width: 768px) {
+  .donors-list-table {
+    font-size: 14px;
+  }
+
+  .donors-list-title {
+    font-size: 22px;
+  }
+}

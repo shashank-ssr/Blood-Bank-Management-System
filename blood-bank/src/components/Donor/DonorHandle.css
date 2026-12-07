@@ -1,0 +1,110 @@
+.donor-handle-container {
+  max-width: 900px;
+  margin: 100px auto 40px;
+  padding: 20px;
+  background: #F7CFD8;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.donor-handle-title {
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #9B2335;
+  text-transform: uppercase;
+}
+
+.donor-handle-table-container {
+  overflow-x: auto;
+}
+
+.donor-handle-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px; /* Adds spacing between rows */
+  background: #F7CFD8;
+}
+
+.donor-handle-table th {
+  background-color: #EE6983;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 14px;
+  padding: 14px;
+}
+
+.donor-handle-table tbody tr {
+  background-color: #ffffff;
+  transition: background 0.3s ease-in-out;
+  box-shadow: 0 2px 6px #EE6983;
+}
+
+.donor-handle-table tbody tr:hover {
+  background-color: #f4f6f8;
+}
+
+.donor-handle-table td {
+  padding: 16px;
+  text-align: left;
+  background: white;
+}
+
+.donor-blood-group {
+  font-size: 20px;
+  font-weight: bold;
+  color: #9B2335; /* Red color for emphasis */
+  text-align :left;
+  margin-bottom: 15px;
+}
+
+.donor-approve-btn {
+  background-color: #06D001; /* Dark Red */
+  color: white;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.donor-approve-btn:hover {
+  background-color: #73EC8B; /* Light Red */
+}
+
+
+/* Mobile Styles */
+@media (max-width: 767px) {
+  .donor-handle-table thead {
+    display: none;
+  }
+
+  .donor-handle-table tr {
+    display: block;
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .donor-handle-table td {
+    display: flex;
+    justify-content: space-between;
+    text-align: right;
+    padding: 12px;
+    border-bottom: none;
+    position: relative;
+  }
+
+  .donor-handle-table td:before {
+    content: attr(data-label);
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #6C7A89;
+    text-align: left;
+  }
+}

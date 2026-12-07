@@ -1,0 +1,98 @@
+/* Apply background color to the entire page */
+.why-donate-page {
+  background: #F7CFD8; /* Soft pink background */
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh; /* Full-page coverage */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main container styling */
+.why-donate {
+  width: 80%;
+  max-width: 900px;
+  background: #FFEDFA; /* Keep the content section distinct */
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  margin: 80px auto 20px; /* Adjusted margin to prevent overlap */
+}
+
+/* Header Styles */
+.why-donate h1 {
+  font-size: 2.5rem;
+  color: #bf567d; /* Soft pink-red shade for emphasis */
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Subheading Styles */
+.why-donate h2 {
+  font-size: 1.8rem;
+  color: #bf567d; /* Darker pink */
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* Paragraph Styles */
+.why-donate p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333; /* Improved readability */
+  text-align: justify;
+  margin-bottom: 20px;
+}
+
+/* List Styles */
+.why-donate ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.why-donate li {
+  font-size: 1.1rem;
+  padding: 12px;
+  background: #ffe6e6; /* Light pink */
+  margin-bottom: 10px;
+  border-left: 5px solid #bf567d; /* Pinkish-red border */
+  border-radius: 5px;
+  text-align: left;
+  color: #333; /* Improved readability */
+  transition: background 0.3s ease-in-out;
+}
+
+/* Hover effect for list items */
+.why-donate li:hover {
+  background: #ffd4d4; /* Slightly deeper pink */
+}
+
+.why-donate li strong {
+  color: #bf567d; /* Pink for emphasis */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .why-donate {
+    width: 95%;
+    padding: 20px;
+    margin-top: 100px; /* Adjusted margin for smaller screens */
+  }
+
+  .why-donate h1 {
+    font-size: 2rem;
+  }
+
+  .why-donate h2 {
+    font-size: 1.5rem;
+  }
+
+  .why-donate p,
+  .why-donate li {
+    font-size: 1rem;
+  }
+}

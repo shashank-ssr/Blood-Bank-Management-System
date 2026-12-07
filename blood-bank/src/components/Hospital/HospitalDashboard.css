@@ -1,0 +1,157 @@
+/* Hospital Dashboard Main Container */
+.hospital-dashboard-container {
+  max-width: 1000px;
+  margin: 80px auto 40px;
+  padding: 20px;
+  background: #F7CFD8;
+  border-radius: 10px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+}
+
+/* Dashboard Title */
+.hospital-dashboard-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #9B2335;
+  margin-bottom: 5px;
+}
+
+/* Dashboard Subtitle */
+.hospital-dashboard-subtitle {
+  font-size: 16px;
+  color: #7A2F44;
+  margin-bottom: 20px;
+}
+
+/* Inbox Button Placement */
+.hospital-inbox-section {
+  position: absolute;
+  top: 80px;
+  right: 30px;
+}
+
+.inbox-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #9B2335;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.inbox-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: white;
+}
+
+.inbox-btn:hover {
+  transform: scale(1.1);
+  background-color: #0D47A1;
+}
+
+/* Card Container */
+.hospital-card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Individual Cards */
+.hospital-card {
+  flex: 1 1 calc(50% - 20px);
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 200px;
+}
+
+/* Overlay for readability */
+.hospital-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+}
+
+/* Ensure text is visible */
+.hospital-card * {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+/* Backgrounds for specific sections */
+.hospital-profile-card {
+  background: url('pf.jpg') no-repeat center center/cover;
+  margin-top: 60px;
+}
+
+.hospital-request-blood {
+  background: url('br.jpg') no-repeat center center/cover;
+  margin-top: 60px;
+}
+
+.hospital-manage-requests {
+  background: url('ap.jpg') no-repeat center center/cover;
+}
+
+.hospital-notifications {
+  background: url('app.jpg') no-repeat center center/cover;
+}
+
+/* Card Title */
+.hospital-card-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #E3F2FD;
+  margin-bottom: 10px;
+}
+
+/* Card Text */
+.hospital-card p {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Buttons */
+.hospital-dashboard-btn {
+  background-color: #9B2335;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.hospital-dashboard-btn:hover {
+  background-color: #d62839;
+}

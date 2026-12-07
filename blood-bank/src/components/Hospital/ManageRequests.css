@@ -1,0 +1,122 @@
+.manage-requests-container {
+  max-width: 900px;
+  margin: 100px auto 40px;
+  padding: 20px;
+  background: #F7CFD8;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.manage-requests-title {
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #9B2335;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+.manage-hospital-email {
+  font-size: 18px;
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: #9B2335;
+  text-align: left;
+}
+
+.manage-requests-table-container {
+  overflow-x: auto;
+}
+
+.manage-requests-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  background: #F7CFD8;
+}
+
+.manage-requests-table th {
+  background-color: #EE6983;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 14px;
+  padding: 14px;
+}
+
+.manage-requests-table tbody tr {
+  background-color: #ffffff;
+  transition: background 0.3s ease-in-out;
+  box-shadow: 0 2px 6px #EE6983;
+}
+
+.manage-requests-table tbody tr:hover {
+  background-color: #f4f6f8;
+}
+
+.manage-requests-table td {
+  padding: 16px;
+  text-align: left;
+  background: white;
+}
+
+.manage-requests-loading,
+.manage-requests-error,
+.manage-requests-no-requests {
+  text-align: center;
+  font-size: 18px;
+  color: #9B2335;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.manage-requests-delete-btn {
+  background-color: #D90429; 
+  color: white;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+  right: -100px;
+}
+
+.manage-requests-delete-btn:hover {
+  background-color: #FF5E5B;
+}
+
+/* Mobile Styles */
+@media (max-width: 767px) {
+  .manage-requests-table thead {
+    display: none;
+  }
+
+  .manage-requests-table tr {
+    display: block;
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .manage-requests-table td {
+    display: flex;
+    justify-content: space-between;
+    text-align: right;
+    padding: 12px;
+    border-bottom: none;
+    position: relative;
+  }
+
+  .manage-requests-table td:before {
+    content: attr(data-label);
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #6C7A89;
+    text-align: left;
+  }
+}

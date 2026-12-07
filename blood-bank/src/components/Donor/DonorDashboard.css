@@ -1,0 +1,175 @@
+/* Donor Dashboard Main Container */
+.donor-dashboard-container {
+    max-width: 1000px;
+    margin: 80px auto 40px;
+    padding: 20px;
+    background: #F7CFD8;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+}
+
+/* Dashboard Title */
+.donor-dashboard-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #9B2335;
+    margin-bottom: 5px;
+}
+
+/* Dashboard Subtitle */
+.donor-dashboard-subtitle {
+    font-size: 16px;
+    color: #7A2F44;
+    margin-bottom: 20px;
+}
+
+/* Inbox Button Placement */
+.donor-inbox-section {
+    position: absolute;
+    top: 80px;
+    right: 30px;
+}
+
+.inbox-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #9B2335;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.inbox-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: white;
+}
+
+.inbox-btn:hover {
+    transform: scale(1.1);
+    background-color: #333;
+}
+
+/* Card Container */
+.donor-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Individual Cards */
+.donor-card {
+    flex: 1 1 calc(50% - 20px);
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    text-align: left; /* Ensures text inside the card is left-aligned */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 200px;
+}
+
+/* Overlay for readability */
+.donor-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Dark overlay */
+    border-radius: 10px;
+}
+
+/* Ensure text is visible */
+.donor-card * {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+/* Profile Section Background */
+.donor-profile-card {
+    background: url('pf.jpg') no-repeat center center/cover;
+    margin-top: 30px;
+}
+
+/* Blood Requests Section Background */
+.donor-blood-requests {
+    background: url('br.jpg') no-repeat center center/cover;
+    margin-top: 30px;
+}
+
+/* Donation History Section Background */
+.donor-donation-history {
+    background: url('hist.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+/* Appointments Section Background */
+.donor-appointments {
+    background: url('app.avif') no-repeat center center;
+    background-size: cover;
+}
+
+/* Card Title */
+.donor-card-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #F7CFD8;
+    margin-bottom: 10px;
+}
+
+/* Text Alignment Fix */
+.donor-card p {
+    text-align: left; /* Align all paragraphs inside donor-card to the left */
+    margin-left: 0px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* List Styles */
+.donor-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.donor-card li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #FDECEF;
+}
+
+/* Buttons */
+.donor-dashboard-donor-btn {
+    background-color: #9B2335;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 12px;
+    width: 50px;
+    display: inline-block; /* Aligns with text */
+    vertical-align: middle; /* Centers with h4 */
+    margin-left: 10px; /* Space between text and button */
+    right: -10px;
+}
+
+.donor-dashboard-donor-btn:hover {
+    background-color: #d62839;
+}

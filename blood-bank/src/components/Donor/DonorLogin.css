@@ -1,0 +1,101 @@
+/* From Uiverse.io by Praashoo7 */
+.donor-login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  padding-top: 50px;
+  background: url('bg.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed; /* Keeps the image fixed while scrolling */
+}
+
+/* Donor Login Form */
+.donor-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4em;
+  background-color: rgba(230, 166, 178, 0.9); /* Semi-transparent background for contrast */
+  border-radius: 25px;
+  transition: 0.4s ease-in-out;
+  width: 420px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+}
+
+.donor-login-form:hover {
+  transform: scale(1.05);
+  border: 1px solid #d18b99;
+}
+
+h2 {
+  text-align: center;
+  color: #4A4A4A; /* Darker text for contrast */
+  font-size: 1.8em;
+  margin-top: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  color: #4A4A4A;
+  font-size: 16px;
+}
+
+.form-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: 25px;
+  padding: 12px;
+  border: none;
+  outline: none;
+  color: #4A4A4A;
+  background-color: #FCE4EC;
+  box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  transition: 0.4s ease-in-out;
+  background-color: #D45D79;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.submit-btn:hover {
+  background-color: #B84C68;
+  color: white;
+}
+
+.signup-link {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.signup-link a {
+  color: #6D1B4E;
+  text-decoration: none;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}

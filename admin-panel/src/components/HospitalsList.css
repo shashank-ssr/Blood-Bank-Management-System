@@ -1,0 +1,81 @@
+.hospitals-list-container {
+  width: 90%;
+  margin: auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.hospitals-list-title {
+  text-align: center;
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.hospitals-list-table-container {
+  overflow-x: auto;
+}
+
+.hospitals-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hospitals-list-table th,
+.hospitals-list-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.hospitals-list-table th {
+  background: #27548A;
+  color: #fff;
+  font-weight: bold;
+}
+
+.hospitals-list-table tr:hover {
+  background: #f1f1f1;
+}
+
+.hospitals-list-loading,
+.hospitals-list-error,
+.hospitals-no-data {
+  text-align: center;
+  font-size: 18px;
+  color: #d9534f;
+}
+
+.hospitals-list-btn-delete,
+.send-message-btn {
+  padding: 8px 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hospitals-list-btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.send-message-btn {
+  background: #28a745;
+  color: white;
+}
+
+.hospitals-list-btn-delete:hover {
+  background: #c82333;
+}
+
+.send-message-btn:hover {
+  background: #218838;
+}

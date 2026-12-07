@@ -1,0 +1,70 @@
+.contact-list-container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
+  }
+  
+  .contact-list-title {
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .contact-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .contact-list-thead {
+    background: #27548A; /* Dark blue header */
+    color: #fff;
+    font-weight: bold;
+  }
+  
+  .contact-list-table th,
+  .contact-list-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .contact-list-loading,
+  .contact-list-error {
+    text-align: center;
+    font-size: 18px;
+    color: #d9534f;
+  }
+  
+  .contact-list-btn-delete {
+    padding: 8px 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #dc3545;
+    color: white;
+  }
+  
+  .contact-list-btn-delete:hover {
+    background: #c82333;
+  }
+  
+  @media (max-width: 768px) {
+    .contact-list-table {
+      font-size: 14px;
+    }
+  
+    .contact-list-title {
+      font-size: 22px;
+    }
+  }
+  
