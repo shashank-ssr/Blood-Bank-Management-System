@@ -1,23 +1,24 @@
-import React, { useEffect, useState } from "react";
-import './RecipientMessages.css'
+
+import React, { useEffect, useState, useCallback } from "react";
+import "./RecipientMessages.css";
 
 const RecipientMessages = () => {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [recipientId, setRecipientId] = useState("");
-  const [recipientType, setRecipientType] = useState(""); // "donor" or "hospital"
+  const [recipientType, setRecipientType] = useState("");
 
   useEffect(() => {
-    // Check if recipient is a Donor
     const storedDonor = JSON.parse(localStorage.getItem("donorData"));
+
     if (storedDonor && storedDonor.id) {
       setRecipientId(storedDonor.id);
       setRecipientType("donor");
       return;
     }
 
-    // Check if recipient is a Hospital
     const storedHospital = JSON.parse(localStorage.getItem("hospitalData"));
+
     if (storedHospital && storedHospital._id) {
       setRecipientId(storedHospital._id);
       setRecipientType("hospital");
@@ -28,13 +29,7 @@ const RecipientMessages = () => {
     setLoading(false);
   }, []);
 
-  useEffect(() => {
-    if (recipientId) {
-      fetchMessages(recipientId);
-    }
-  }, [recipientId]); // Fetch messages when recipientId is set
-
-  const fetchMessages = async (id) => {
+  const fetchMessages = useCallback(async (id) => {
     try {
       const endpoint =
         recipientType === "hospital"
@@ -42,7 +37,11 @@ const RecipientMessages = () => {
           : `https://blood-bank-management-system-unsh.onrender.com/api/messages/recipient/donor/${id}`;
 
       const response = await fetch(endpoint);
-      if (!response.ok) throw new Error("Failed to fetch messages");
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+
       const data = await response.json();
       setMessages(data);
     } catch (error) {
@@ -50,13 +49,20 @@ const RecipientMessages = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [recipientType]);
+
+  useEffect(() => {
+    if (recipientId) {
+      fetchMessages(recipientId);
+    }
+  }, [recipientId, fetchMessages]);
 
   return (
     <div className="recipient-messages-container unique-messages-wrapper">
       <h2 className="recipient-messages-title">
         Inbox {recipientType === "hospital" ? "Hospital" : "Donor"}
       </h2>
+
       {loading ? (
         <p className="recipient-loading-text">Loading messages...</p>
       ) : messages.length > 0 ? (
@@ -66,11 +72,15 @@ const RecipientMessages = () => {
               <p className="message-sender">
                 <strong>From:</strong> Admin
               </p>
+
               <p className="message-text">
                 <strong>Message:</strong> {msg.message}
               </p>
+
               <p className="message-date">
-                <small>Sent on: {new Date(msg.createdAt).toLocaleString()}</small>
+                <small>
+                  Sent on: {new Date(msg.createdAt).toLocaleString()}
+                </small>
               </p>
             </li>
           ))}
