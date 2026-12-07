@@ -38,8 +38,8 @@ const RecipientMessages = () => {
     try {
       const endpoint =
         recipientType === "hospital"
-          ? `http://localhost:5001/api/messages/recipient/hospital/${id}`
-          : `http://localhost:5001/api/messages/recipient/donor/${id}`;
+          ? `https://blood-bank-management-system-unsh.onrender.com/api/messages/recipient/hospital/${id}`
+          : `https://blood-bank-management-system-unsh.onrender.com/api/messages/recipient/donor/${id}`;
 
       const response = await fetch(endpoint);
       if (!response.ok) throw new Error("Failed to fetch messages");

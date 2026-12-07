@@ -37,7 +37,7 @@ const RequestBloodForm = () => {
 
     try {
       setLoading(true);
-      await axios.post("http://localhost:5000/api/blood-requests", requestData);
+      await axios.post("https://rakthsethu.onrender.com/api/blood-requests", requestData);
       alert("Blood request submitted successfully!");
       navigate("/hospital-dashboard");
     } catch (error) {

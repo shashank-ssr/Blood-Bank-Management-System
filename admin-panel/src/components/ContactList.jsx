@@ -13,7 +13,7 @@ const ContactList = () => {
 
   const fetchContacts = () => {
     axios
-      .get("http://localhost:5000/api/contact") // API Endpoint
+      .get("https://rakthsethu.onrender.com/api/contact") // API Endpoint
       .then((response) => {
         setContacts(response.data);
         setLoading(false);
@@ -29,7 +29,7 @@ const ContactList = () => {
     if (!window.confirm("Are you sure you want to delete this contact?")) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/contact/${id}`, {
+      const response = await fetch(`https://rakthsethu.onrender.com/api/contact/${id}`, {
         method: "DELETE",
       });
 

@@ -20,7 +20,7 @@ const DonorHistory = () => {
       }
       try {
         const response = await axios.get(
-          `http://localhost:5000/api/blood-requests/approved-requests?donorEmail=${donorEmail}`
+          `https://rakthsethu.onrender.com/api/blood-requests/approved-requests?donorEmail=${donorEmail}`
         );
         setApprovedRequests(response.data);
       } catch (err) {

@@ -27,16 +27,16 @@ const DonorDashboard = () => {
 
     const fetchData = async () => {
       try {
-        const requestsResponse = await axios.get("http://localhost:5000/api/blood-requests");
+        const requestsResponse = await axios.get("https://rakthsethu.onrender.com/api/blood-requests");
         setBloodRequests(requestsResponse.data);
 
         const historyResponse = await axios.get(
-          `http://localhost:5000/api/approved-requests?donorEmail=${donorData.email}`
+          `https://rakthsethu.onrender.com/api/approved-requests?donorEmail=${donorData.email}`
         );
         setDonorHistory(historyResponse.data);
 
         const appointmentsResponse = await axios.get(
-          `http://localhost:5000/api/appointments/${donorData.email}`
+          `https://rakthsethu.onrender.com/api/appointments/${donorData.email}`
         );
         setAppointments(appointmentsResponse.data.appointments || []);
       } catch (error) {

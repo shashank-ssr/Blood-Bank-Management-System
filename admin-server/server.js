@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 5001;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/bloodbank";
 
 const MAIN_API_URL =
-  process.env.MAIN_API_URL || "http://localhost:5000";
+  process.env.MAIN_API_URL || "https://rakthsethu.onrender.com";
 
 // Middleware
 app.use(express.json());

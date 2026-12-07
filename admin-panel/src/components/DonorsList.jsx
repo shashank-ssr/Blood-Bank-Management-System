@@ -12,7 +12,7 @@ const DonorsList = () => {
   }, []);
 
   const fetchDonors = () => {
-    fetch("http://localhost:5001/admin/donors")
+    fetch("https://blood-bank-management-system-unsh.onrender.com/admin/donors")
       .then((res) => res.json())
       .then((data) => {
         setDonors(data);
@@ -28,7 +28,7 @@ const DonorsList = () => {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this donor?")) {
       try {
-        const response = await fetch(`http://localhost:5001/admin/donors/${id}`, {
+        const response = await fetch(`https://blood-bank-management-system-unsh.onrender.com/admin/donors/${id}`, {
           method: "DELETE",
         });
 

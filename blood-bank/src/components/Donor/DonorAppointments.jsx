@@ -23,7 +23,7 @@ const DonorAppointments = () => {
 
   const fetchAppointments = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/appointments/${donorEmail}`);
+      const response = await axios.get(`https://rakthsethu.onrender.com/api/appointments/${donorEmail}`);
       setAppointments(response.data);
     } catch (error) {
       console.error("Error fetching appointments:", error);
@@ -36,7 +36,7 @@ const DonorAppointments = () => {
   const handleConfirm = async (appointmentId) => {
     setConfirming(appointmentId);
     try {
-      await axios.put(`http://localhost:5000/api/appointments/confirm/${appointmentId}`);
+      await axios.put(`https://rakthsethu.onrender.com/api/appointments/confirm/${appointmentId}`);
       setAppointments((prevAppointments) =>
         prevAppointments.map((appointment) =>
           appointment._id === appointmentId ? { ...appointment, status: "Confirmed" } : appointment

@@ -25,7 +25,7 @@ const NotificationsPage = () => {
   const fetchNotifications = async (hospitalEmail) => {
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/notifications/${hospitalEmail}`
+        `https://rakthsethu.onrender.com/api/notifications/${hospitalEmail}`
       );
       setNotifications(response.data.notifications || []);
     } catch (error) {

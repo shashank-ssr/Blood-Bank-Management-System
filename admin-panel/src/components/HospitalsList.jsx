@@ -15,7 +15,7 @@ const HospitalsList = () => {
 
   const fetchHospitals = () => {
     axios
-      .get("http://localhost:5000/api/hospitals")
+      .get("https://rakthsethu.onrender.com/api/hospitals")
       .then((response) => {
         setHospitals(response.data);
         setLoading(false);
@@ -31,7 +31,7 @@ const HospitalsList = () => {
     if (!window.confirm("Are you sure you want to delete this hospital?")) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/hospitals/${id}`, {
+      const response = await fetch(`https://rakthsethu.onrender.com/api/hospitals/${id}`, {
         method: "DELETE",
       });
 

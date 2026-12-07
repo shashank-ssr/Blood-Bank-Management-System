@@ -43,7 +43,7 @@ const HospitalSignup = () => {
           })}
           onSubmit={async (values, { setSubmitting, resetForm }) => {
             try {
-              const response = await axios.post("http://localhost:5000/api/hospitals/register", values);
+              const response = await axios.post("https://rakthsethu.onrender.com/api/hospitals/register", values);
               alert(response.data.message || "Hospital registered successfully!");
               resetForm();
               navigate("/hospital-login"); // Redirect to hospital login page

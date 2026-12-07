@@ -24,7 +24,7 @@ const ManageRequests = () => {
   const fetchBloodRequests = async (hospitalEmail) => {
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/blood-requests/hs-request?hospitalEmail=${encodeURIComponent(hospitalEmail)}`
+        `https://rakthsethu.onrender.com/api/blood-requests/hs-request?hospitalEmail=${encodeURIComponent(hospitalEmail)}`
       );
       console.log("Fetched Requests:", response.data);
       setRequests(response.data);
@@ -40,7 +40,7 @@ const ManageRequests = () => {
     if (!window.confirm("Are you sure you want to delete this blood request?")) return;
 
     try {
-      const response = await axios.delete(`http://localhost:5000/api/blood-requests/${id}`);
+      const response = await axios.delete(`https://rakthsethu.onrender.com/api/blood-requests/${id}`);
       if (response.status === 200) {
         setRequests(requests.filter((request) => request._id !== id));
         alert("Blood request deleted successfully!");

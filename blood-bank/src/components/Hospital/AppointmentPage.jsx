@@ -51,7 +51,7 @@ const AppointmentPage = () => {
     }
 
     try {
-      const response = await axios.post("http://localhost:5000/api/appointments", appointmentData);
+      const response = await axios.post("https://rakthsethu.onrender.com/api/appointments", appointmentData);
       setSuccessMessage(response.data.message);
       setErrorMessage("");
 

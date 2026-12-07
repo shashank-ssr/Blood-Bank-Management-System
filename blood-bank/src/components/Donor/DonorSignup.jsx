@@ -39,7 +39,7 @@ const DonorSignup = () => {
             try {
               const formattedDob = new Date(values.dob).toISOString().split("T")[0];
 
-              const response = await axios.post("http://localhost:5000/api/donors/register", {
+              const response = await axios.post("https://rakthsethu.onrender.com/api/donors/register", {
                 fullName: values.fullName,
                 email: values.email,
                 phone: values.phone,

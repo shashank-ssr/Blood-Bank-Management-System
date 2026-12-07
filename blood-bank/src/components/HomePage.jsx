@@ -29,8 +29,8 @@ const HomePage = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        const donorResponse = await axios.get("http://localhost:5000/api/donors/count");
-        const hospitalResponse = await axios.get("http://localhost:5000/api/hospitals/count");
+        const donorResponse = await axios.get("https://rakthsethu.onrender.com/api/donors/count");
+        const hospitalResponse = await axios.get("https://rakthsethu.onrender.com/api/hospitals/count");
 
         setDonorCount(donorResponse.data.count);
         setHospitalCount(hospitalResponse.data.count);

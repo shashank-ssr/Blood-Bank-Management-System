@@ -13,7 +13,7 @@ const AdminHandle = () => {
 
   const fetchBloodRequests = () => {
     axios
-      .get("http://localhost:5000/api/blood-requests/all-requests") // API Endpoint
+      .get("https://rakthsethu.onrender.com/api/blood-requests/all-requests") // API Endpoint
       .then((response) => {
         const pendingRequests = response.data.filter(request => request.status === "pending");
         setBloodRequests(pendingRequests);
@@ -31,7 +31,7 @@ const AdminHandle = () => {
     if (!window.confirm("Are you sure you want to delete this blood request?")) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/blood-requests/${id}`, {
+      const response = await fetch(`https://rakthsethu.onrender.com/api/blood-requests/${id}`, {
         method: "DELETE",
       });
 

@@ -14,7 +14,7 @@ const MessageForm = () => {
     e.preventDefault();
 
     try {
-      const response = await axios.post("http://localhost:5001/api/messages/send", {
+      const response = await axios.post("https://blood-bank-management-system-unsh.onrender.com/api/messages/send", {
         recipientType,
         recipientId,
         recipientName,

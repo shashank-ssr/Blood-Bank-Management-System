@@ -24,7 +24,7 @@ const DonorHandle = () => {
   const fetchBloodRequests = async (bloodGroup) => {
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/blood-requests?bloodGroup=${encodeURIComponent(bloodGroup)}`
+        `https://rakthsethu.onrender.com/api/blood-requests?bloodGroup=${encodeURIComponent(bloodGroup)}`
       );
       console.log("Fetched Requests:", response.data);
       setRequests(response.data);
@@ -44,7 +44,7 @@ const DonorHandle = () => {
         return;
       }
 
-      const response = await axios.put(`http://localhost:5000/api/blood-requests/${id}/approve`, {
+      const response = await axios.put(`https://rakthsethu.onrender.com/api/blood-requests/${id}/approve`, {
         donorName: storedDonor.fullName,
         donorEmail: storedDonor.email,
         donorPhone: storedDonor.phone,

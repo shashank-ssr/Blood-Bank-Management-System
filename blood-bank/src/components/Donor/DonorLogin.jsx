@@ -22,7 +22,7 @@ const DonorLogin = () => {
         })}
         onSubmit={async (values, { setSubmitting }) => {
           try {
-            const response = await axios.post("http://localhost:5000/api/donors/login", values);
+            const response = await axios.post("https://rakthsethu.onrender.com/api/donors/login", values);
 
             if (response.status === 200 && response.data.token && response.data.donor) {
               const { token, donor } = response.data;
